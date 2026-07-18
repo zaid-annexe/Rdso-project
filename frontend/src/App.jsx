@@ -12,6 +12,7 @@ function App() {
     day_of_week: 'Monday',
     festival: 'nan',
     station_congestion: 'Low',
+    journey_date: new Date().toISOString().split('T')[0],
   });
 
   const [trainQuery, setTrainQuery] = useState('');
@@ -43,6 +44,17 @@ function App() {
     '12627': ['NGP', 'BPL', 'AGC', 'LKO'],
     '12951': ['BCT', 'KOTA', 'AGC', 'CNB', 'LKO'],
     '22436': ['PRYJ', 'CNB', 'KOTA', 'BCT']
+  };
+
+  const trainRunningDays = {
+    '11057': [0, 1, 2, 3, 4, 5, 6], // Daily
+    '12001': [1, 2, 3, 4, 5, 6],    // Mon-Sat
+    '12138': [1, 3, 5],             // Mon, Wed, Fri
+    '12301': [1, 2, 3, 4, 5, 6, 0], // Daily
+    '12622': [0, 2, 4, 5],          // Sun, Tue, Thu, Fri
+    '12627': [1, 3, 5, 6],          // Mon, Wed, Fri, Sat
+    '12951': [0, 1, 2, 3, 4, 5, 6], // Daily
+    '22436': [0, 2, 3, 5, 6]        // Sun, Tue, Wed, Fri, Sat
   };
 
   const availableStations = formData.train_no && trainRoutes[formData.train_no] 
@@ -118,10 +130,30 @@ function App() {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    if (name === 'journey_date') {
+      const dateObj = new Date(value);
+      const dayIndex = dateObj.getDay();
+      const trainNo = formData.train_no;
+      
+      if (trainNo && trainRunningDays[trainNo]) {
+        if (!trainRunningDays[trainNo].includes(dayIndex)) {
+          alert(`Train ${trainNo} does not run on this day of the week. Please select a valid date.`);
+          return;
+        }
+      }
+
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      setFormData(prev => ({
+        ...prev,
+        [name]: value,
+        day_of_week: days[dayIndex] || prev.day_of_week
+      }));
+    } else {
+      setFormData(prev => ({
+        ...prev,
+        [name]: value
+      }));
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -188,6 +220,21 @@ function App() {
               )}
             </div>
 
+            <div className="form-group" style={{ marginTop: '1rem', marginBottom: '1.5rem' }}>
+              <label htmlFor="journey_date">Journey Date (Up to 7 days ahead)</label>
+              <input
+                type="date"
+                id="journey_date"
+                name="journey_date"
+                value={formData.journey_date}
+                onChange={handleInputChange}
+                min={new Date().toISOString().split('T')[0]}
+                max={new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]}
+                required
+                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.2)', backgroundColor: 'rgba(20, 20, 20, 0.6)', color: 'white', marginTop: '0.5rem', outline: 'none' }}
+              />
+            </div>
+
 
             <button type="submit" disabled={loading || !formData.train_no}>
               {loading ? 'Analyzing...' : 'Predict Delay'}
@@ -228,7 +275,7 @@ function App() {
                     <div style={{ 
                       fontSize: '2em', 
                       fontWeight: '800', 
-                      color: result.route_predictions.reduce((acc, curr) => acc + curr.predicted_delay_minutes, 0) > 30 ? '#e74c3c' : result.route_predictions.reduce((acc, curr) => acc + curr.predicted_delay_minutes, 0) > 10 ? '#f39c12' : '#2ecc71',
+                      color: '#e74c3c',
                       textShadow: '0 2px 4px rgba(0,0,0,0.2)'
                     }}>
                       +{result.route_predictions.reduce((acc, curr) => acc + curr.predicted_delay_minutes, 0).toFixed(2)} min
@@ -251,7 +298,7 @@ function App() {
                           padding: '1rem', 
                           backgroundColor: 'rgba(255,255,255,0.05)', 
                           borderRadius: '8px',
-                          borderLeft: '4px solid ' + (pred.predicted_delay_minutes > 15 ? '#e74c3c' : '#2ecc71')
+                          borderLeft: '4px solid #e74c3c'
                         }}>
                           <div style={{ textAlign: 'left' }}>
                             <strong>{stationName}</strong>
@@ -260,7 +307,7 @@ function App() {
                             </div>
                           </div>
                           <div style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                            <div style={{ fontSize: '1.2em', fontWeight: 'bold', color: pred.predicted_delay_minutes > 15 ? '#e74c3c' : '#2ecc71' }}>
+                            <div style={{ fontSize: '1.2em', fontWeight: 'bold', color: '#e74c3c' }}>
                               +{pred.predicted_delay_minutes} min
                             </div>
                           </div>

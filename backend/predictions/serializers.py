@@ -11,6 +11,7 @@ class PredictRequestSerializer(serializers.Serializer):
     humidity = serializers.FloatField(required=False, default=50.0)
     previous_station_delay = serializers.IntegerField(required=False, default=0)
     average_route_delay = serializers.FloatField(required=False, allow_null=True, default=None)
+    journey_date = serializers.CharField(max_length=20, required=False, allow_blank=True, default='')
 
 
 class PredictionHistorySerializer(serializers.ModelSerializer):

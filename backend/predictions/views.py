@@ -41,33 +41,65 @@ ROUTE_MAP = {
     '22436': ['PRYJ', 'BPL', 'BCT']
 }
 
-def get_weather(station_code):
+def get_weather(station_code, target_date_str=None):
     coords = STATION_COORDS.get(station_code)
     if not coords:
         return 'Clear', 25.0, 50.0
     lat, lon = coords
-    url = f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current_weather=true"
-    try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(req, timeout=5) as response:
-            data = json.loads(response.read().decode())
-            current = data.get('current_weather', {})
-            temp = current.get('temperature', 25.0)
-            code = current.get('weathercode', 0)
-            
-            if code in [45, 48]:
-                weather = 'Fog'
-            elif (51 <= code <= 67) or (80 <= code <= 82):
-                weather = 'Rain'
-            elif 95 <= code <= 99:
-                weather = 'Thunderstorm'
-            else:
-                weather = 'Clear'
-            
-            return weather, temp, 60.0
-    except Exception as e:
-        print(f"Weather API failed: {e}")
-        return 'Clear', 25.0, 50.0
+    
+    if target_date_str:
+        url = f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&daily=weathercode,temperature_2m_max&timezone=auto"
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(req, timeout=5) as response:
+                data = json.loads(response.read().decode())
+                daily = data.get('daily', {})
+                times = daily.get('time', [])
+                
+                if target_date_str in times:
+                    idx = times.index(target_date_str)
+                    temp = daily.get('temperature_2m_max', [])[idx]
+                    code = daily.get('weathercode', [])[idx]
+                else:
+                    temp = daily.get('temperature_2m_max', [25.0])[0]
+                    code = daily.get('weathercode', [0])[0]
+                
+                if code in [45, 48]:
+                    weather = 'Fog'
+                elif (51 <= code <= 67) or (80 <= code <= 82):
+                    weather = 'Rain'
+                elif 95 <= code <= 99:
+                    weather = 'Thunderstorm'
+                else:
+                    weather = 'Clear'
+                
+                return weather, temp, 60.0
+        except Exception as e:
+            print(f"Weather API failed: {e}")
+            return 'Clear', 25.0, 50.0
+    else:
+        url = f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current_weather=true"
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(req, timeout=5) as response:
+                data = json.loads(response.read().decode())
+                current = data.get('current_weather', {})
+                temp = current.get('temperature', 25.0)
+                code = current.get('weathercode', 0)
+                
+                if code in [45, 48]:
+                    weather = 'Fog'
+                elif (51 <= code <= 67) or (80 <= code <= 82):
+                    weather = 'Rain'
+                elif 95 <= code <= 99:
+                    weather = 'Thunderstorm'
+                else:
+                    weather = 'Clear'
+                
+                return weather, temp, 60.0
+        except Exception as e:
+            print(f"Weather API failed: {e}")
+            return 'Clear', 25.0, 50.0
 
 
 class PredictDelayView(APIView):
@@ -93,13 +125,15 @@ class PredictDelayView(APIView):
         if avg_route_delay is None:
             avg_route_delay = train_info.average_route_delay
 
+        journey_date = data.get('journey_date')
+
         route_stations = ROUTE_MAP.get(train_no, [source, destination])
         
         predictions = []
         
         for station in route_stations:
             zone = STATION_TO_ZONE.get(station, train_info.zone)
-            weather, temp, humidity = get_weather(station)
+            weather, temp, humidity = get_weather(station, journey_date)
             congestion = random.choice(['Low', 'Medium', 'High'])
             
             predict_payload = {
