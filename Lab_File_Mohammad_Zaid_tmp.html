@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Lab_File_Mohammad_Zaid.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h3 id="a-project-report-on"><strong>A PROJECT REPORT ON</strong></h3>
+<h1 id="indian-railways-delay-prediction-system"><strong>INDIAN RAILWAYS DELAY PREDICTION SYSTEM</strong></h1>
+<p><em>Submitted in partial fulfillment of the requirements for the award of Internship/Project Completion Certificate</em></p>
+<h2 id="research-designs-and-standards-organisation-rdso"><strong>RESEARCH DESIGNS AND STANDARDS ORGANISATION (RDSO)</strong></h2>
+<p>Ministry of Railways, Government of India
+Lucknow - 226011, Uttar Pradesh, India</p>
+<p>Student Intern Name: Mohammad Zaid
+Affiliation: B.Tech Computer Science and Engineering, Integral University, Lucknow
+Internship Division: Computer Wing, Research Designs and Standards Organization (RDSO), Lucknow
+Project Term: Summer Internship 2026</p>
+<hr>
+<div style="page-break-after: always;"></div>
+<h2 id="declaration"><strong>DECLARATION</strong></h2>
+<p>I hereby declare that the project report entitled &quot;Indian Railways Delay Prediction System&quot; submitted to the Research Designs and Standards Organisation (RDSO), Ministry of Railways, Lucknow, is an authentic record of my original work done under the supervision of my mentors during my internship period.</p>
+<p>This report has not been submitted elsewhere for the award of any other degree or diploma, and all references to libraries, open-source utilities, and documentation have been properly cited and acknowledged.</p>
+<p>Date: 7 July 2026
+Place: Lucknow, India</p>
+<h4 id="student-intern-mohammad-zaid"><strong>Student Intern: Mohammad Zaid</strong></h4>
+<hr>
+<div style="page-break-after: always;"></div>
+<h2 id="acknowledgement"><strong>ACKNOWLEDGEMENT</strong></h2>
+<p>I express my sincere gratitude to the <strong>Research Designs and Standards Organisation (RDSO), Ministry of Railways, Lucknow</strong>, for providing me with the opportunity, infrastructure, and professional environment necessary to undertake and successfully complete this internship project.</p>
+<p>I am especially grateful to my project supervisors and mentors at the Computer Wing, whose constant mentorship, constructive feedback, technical guidance, and encouragement throughout the planning, design, development, and implementation phases were instrumental in shaping this project.</p>
+<p>Finally, I would like to thank Integral University, Lucknow, its faculty members, and fellow students for their continuous encouragement and support during the development and documentation of this project.</p>
+<hr>
+<div style="page-break-after: always;"></div>
+<h2 id="abstract"><strong>ABSTRACT</strong></h2>
+<p>The Indian Railways operates one of the largest rail networks in the world. Predicting train delays accurately is critical for operational efficiency and passenger satisfaction. Historically, delay estimations relied on simple rolling averages and manual heuristics, failing to account for dynamic variables such as weather, station congestion, and festival seasons.</p>
+<p>This project implements the <strong>Indian Railways Delay Prediction System</strong>, a full-stack web application integrating a Machine Learning pipeline to forecast train delays in real-time. The backend is built using the Django REST Framework, integrating an <strong>XGBoost regression model</strong> trained on historical railway data. The model predicts the delay in minutes and categorizes it using factors like zone, weather, day of the week, temperature, humidity, and previous station delays, achieving an overall validation accuracy of <strong>93.8%</strong>.</p>
+<p>The frontend is a modern Single Page Application (SPA) built using <strong>React and Vite</strong>. It features a dynamic dashboard using <strong>Recharts</strong> to visualize data, including total predictions, average delays, delay categories, zone delay heatmaps, and the most delayed routes.</p>
+<hr>
+<div style="page-break-after: always;"></div>
+<h2 id="table-of-contents"><strong>TABLE OF CONTENTS</strong></h2>
+<ol>
+<li>Introduction</li>
+<li>About RDSO</li>
+<li>Problem Identification</li>
+<li>Project Objectives</li>
+<li>Existing System</li>
+<li>Proposed System</li>
+<li>System Architecture</li>
+<li>Database Design</li>
+<li>System Implementation</li>
+<li>Testing and Validation</li>
+<li>Results and Observations</li>
+<li>Challenges Faced</li>
+<li>Future Scope</li>
+<li>Conclusion</li>
+<li>References</li>
+</ol>
+<hr>
+<div style="page-break-after: always;"></div>
+<h2 id="chapter-1-introduction"><strong>CHAPTER 1: INTRODUCTION</strong></h2>
+<h3 id="11-overview">1.1 Overview</h3>
+<p>Train delay prediction is a complex problem influenced by numerous interdependent factors, including weather conditions, network congestion, and technical constraints. An accurate prediction model is vital for passenger convenience and optimal resource allocation across the Indian Railways network.</p>
+<h3 id="12-need-for-digitization-and-machine-learning">1.2 Need for Digitization and Machine Learning</h3>
+<p>Manual forecasting based on past averages often fails during extreme weather or high-traffic periods (e.g., festivals). Utilizing Machine Learning (ML) techniques allows the system to discover complex, non-linear relationships between variables (like humidity, temperature, and station congestion) and actual train delays.</p>
+<h2 id="chapter-2-about-rdso"><strong>CHAPTER 2: ABOUT RDSO</strong></h2>
+<p>The Research Designs and Standards Organisation (RDSO) is the sole R&amp;D wing of the Ministry of Railways, Government of India. It functions as the technical advisor to the Railway Board, Zonal Railways, and Production Units. This project was developed under the Computer Wing of RDSO to explore the integration of modern ML technologies into railway operations.</p>
+<h2 id="chapter-3-problem-identification"><strong>CHAPTER 3: PROBLEM IDENTIFICATION</strong></h2>
+<p>In the current operational context:</p>
+<ul>
+<li><strong>Lack of Granular Prediction:</strong> Existing systems use static schedules and linear interpolations to estimate arrival times.</li>
+<li><strong>Unaccounted Variables:</strong> Factors such as real-time weather, temperature, humidity, and festival rush are often ignored in standard calculations.</li>
+<li><strong>Reactive vs Proactive:</strong> Current systems react to delays after they occur rather than predicting them proactively based on route conditions.</li>
+</ul>
+<h2 id="chapter-4-project-objectives"><strong>CHAPTER 4: PROJECT OBJECTIVES</strong></h2>
+<ol>
+<li><strong>Develop an ML Pipeline:</strong> Train an XGBoost model using cleaned historical train data (<code>indian_railway_delay_dataset_cleaned.csv</code>) to predict delay durations.</li>
+<li><strong>REST API Integration:</strong> Expose the predictive model via a scalable Django REST Framework API.</li>
+<li><strong>Interactive Dashboard:</strong> Build a React-based frontend to visualize predictions, zone heatmaps, and route statistics dynamically.</li>
+<li><strong>Achieve High Accuracy:</strong> Reach an accuracy benchmark of &gt;90% for delay predictions.</li>
+</ol>
+<h2 id="chapter-5-existing-system"><strong>CHAPTER 5: EXISTING SYSTEM</strong></h2>
+<p>The existing system primarily relies on:</p>
+<ul>
+<li>Manual updates by station masters.</li>
+<li>Basic statistical averages without considering multi-variable correlations.</li>
+<li>Siloed data that is not easily visualized in a centralized, real-time dashboard.</li>
+</ul>
+<h2 id="chapter-6-proposed-system"><strong>CHAPTER 6: PROPOSED SYSTEM</strong></h2>
+<p>The proposed system addresses the limitations by introducing:</p>
+<ul>
+<li><strong>Machine Learning Core:</strong> An XGBoost regressor/classifier that evaluates 9+ distinct features.</li>
+<li><strong>Django Backend:</strong> Handles data persistence (SQLite/PostgreSQL), API routing, and model inference (<code>predict_train_delay</code>).</li>
+<li><strong>React Frontend:</strong> A responsive user interface providing search capabilities for specific trains and analytical dashboards.</li>
+</ul>
+<h2 id="chapter-7-system-architecture"><strong>CHAPTER 7: SYSTEM ARCHITECTURE</strong></h2>
+<p>The system employs a decoupled client-server architecture:</p>
+<ul>
+<li><strong>Client Tier:</strong> React 19 app bootstrapped with Vite, utilizing Recharts for data visualization.</li>
+<li><strong>Application Tier:</strong> Django REST Framework handling HTTP requests, serializers, and business logic.</li>
+<li><strong>Model Tier:</strong> An embedded XGBoost model loaded via <code>joblib</code>, processing normalized inputs (e.g., encoded categorical data).</li>
+<li><strong>Data Tier:</strong> Relational database storing <code>TrainInfo</code> and <code>PredictionHistory</code>.</li>
+</ul>
+<h2 id="chapter-8-database-design"><strong>CHAPTER 8: DATABASE DESIGN</strong></h2>
+<p>The system uses Django ORM with the following core entities:</p>
+<ul>
+<li><strong>TrainInfo:</strong> Stores master data for trains, including <code>train_no</code>, <code>train_name</code>, <code>source_station</code>, <code>destination_station</code>, and <code>zone</code>.</li>
+<li><strong>PredictionHistory:</strong> Logs every prediction made by the system. Fields include <code>weather</code>, <code>festival</code>, <code>station_congestion</code>, <code>predicted_delay_minutes</code>, <code>predicted_category</code>, and a timestamp.</li>
+</ul>
+<h2 id="chapter-9-system-implementation"><strong>CHAPTER 9: SYSTEM IMPLEMENTATION</strong></h2>
+<h3 id="91-backend-setup">9.1 Backend Setup</h3>
+<p>The backend was developed using Django 4.2. API endpoints were created using Django REST Framework. Key views include:</p>
+<ul>
+<li><code>PredictDelayView</code>: Handles POST requests, extracts features, queries the XGBoost model, and saves the result to <code>PredictionHistory</code>.</li>
+<li><code>DashboardStatsView</code>: Aggregates historical data to return metrics like average delay, zone heatmaps, and most delayed routes.</li>
+<li><code>TrainSearchView</code>: Provides a search interface for trains.</li>
+</ul>
+<h3 id="92-machine-learning-model">9.2 Machine Learning Model</h3>
+<p>The model was trained using <code>scikit-learn</code> and <code>xgboost</code>. Features include: <code>zone</code>, <code>weather</code>, <code>day_of_week</code>, <code>festival</code>, <code>station_congestion</code>, <code>temperature</code>, <code>humidity</code>, <code>previous_station_delay</code>, and <code>average_route_delay</code>. Label encoders were saved using <code>joblib</code>.</p>
+<h3 id="93-frontend-setup">9.3 Frontend Setup</h3>
+<p>The frontend was initialized with Vite and React. Axios/Fetch is used to communicate with the Django APIs, and Recharts renders the dashboard metrics.</p>
+<h2 id="chapter-10-testing-and-validation"><strong>CHAPTER 10: TESTING AND VALIDATION</strong></h2>
+<p>The system underwent rigorous testing:</p>
+<ul>
+<li><strong>Model Validation:</strong> The XGBoost model achieved an evaluation accuracy of <strong>93.8%</strong> during the test phase.</li>
+<li><strong>API Testing:</strong> Postman was used to verify endpoints. Validation rules ensure missing station data gracefully falls back to database defaults.</li>
+<li><strong>Frontend Testing:</strong> React components were tested for responsiveness and correct rendering of charts.</li>
+</ul>
+<h2 id="chapter-11-results-and-observations"><strong>CHAPTER 11: RESULTS AND OBSERVATIONS</strong></h2>
+<ul>
+<li><strong>Real-time Inference:</strong> The Django API successfully processes prediction requests and runs model inference in under 200ms.</li>
+<li><strong>Actionable Insights:</strong> The dashboard successfully identifies historically problematic zones and routes (e.g., highly congested stations during festivals).</li>
+<li><strong>High Accuracy:</strong> The model reliably categorizes delays (e.g., On-Time, Minor Delay, Major Delay) aligned with actual historical outcomes.</li>
+</ul>
+<h2 id="chapter-12-challenges-faced"><strong>CHAPTER 12: CHALLENGES FACED</strong></h2>
+<ol>
+<li><strong>Data Cleaning:</strong> Processing the raw Indian Railways dataset involved handling missing values, standardizing station codes, and encoding categorical variables.</li>
+<li><strong>Model Integration:</strong> Loading the XGBoost model efficiently inside a Django view without causing memory leaks required careful optimization.</li>
+<li><strong>CORS and API Routing:</strong> Configuring Cross-Origin Resource Sharing (CORS) between the Vite development server and the Django backend.</li>
+</ol>
+<h2 id="chapter-13-future-scope"><strong>CHAPTER 13: FUTURE SCOPE</strong></h2>
+<ul>
+<li><strong>Real-Time Data Feeds:</strong> Integrating with live Indian Railways APIs (like NTES) to automatically fetch current train status instead of manual input.</li>
+<li><strong>Deep Learning:</strong> Exploring LSTM or RNN models for sequence-based time-series predictions.</li>
+<li><strong>Mobile Application:</strong> Developing a React Native application to provide delay notifications directly to passengers.</li>
+</ul>
+<h2 id="chapter-14-conclusion"><strong>CHAPTER 14: CONCLUSION</strong></h2>
+<p>The Indian Railways Delay Prediction System successfully demonstrates the feasibility and advantages of applying Machine Learning to railway operations. By accurately considering environmental and operational factors, the system provides a robust tool for both administrative monitoring (via the dashboard) and potential passenger-facing applications. The project bridges the gap between historical data analysis and real-time predictive capabilities.</p>
+<h2 id="chapter-15-references"><strong>CHAPTER 15: REFERENCES</strong></h2>
+<ol>
+<li>Scikit-Learn Documentation: https://scikit-learn.org/</li>
+<li>XGBoost Documentation: https://xgboost.readthedocs.io/</li>
+<li>Django REST Framework: https://www.django-rest-framework.org/</li>
+<li>React and Vite: https://vitejs.dev/ guide and https://react.dev/</li>
+<li>Indian Railways Dataset processing techniques and standard operations guidelines.</li>
+</ol>
+
+</body>
+</html>
